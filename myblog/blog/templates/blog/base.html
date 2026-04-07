@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" type="text/css"
+          href="{% static 'blog/main.css' %}">
+
+    <title>Django Blog</title>
+
+</head>
+
+<body>
+
+<header class="site-header">
+  <nav class="navbar navbar-expand-md navbar-dark bg-steel fixed-top">
+
+    <div class="container">
+
+      <!-- Logo -->
+      <a class="navbar-brand mr-4" href="{% url 'blog-home' %}">
+        Django Blog
+      </a>
+
+      <!-- Toggle button -->
+      <button class="navbar-toggler"
+              type="button"
+              data-toggle="collapse"
+              data-target="#navbarToggle">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <!-- Navbar content -->
+      <div class="collapse navbar-collapse" id="navbarToggle">
+
+        <!-- Left side -->
+        <div class="navbar-nav mr-auto">
+
+          <a class="nav-item nav-link"
+             href="{% url 'blog-home' %}">
+
+             Home
+
+          </a>
+
+          <a class="nav-item nav-link"
+             href="{% url 'blog-about' %}">
+
+             About
+
+          </a>
+
+        </div>
+
+
+        <!-- Right side -->
+        <div class="navbar-nav align-items-center">
+
+          {% if user.is_authenticated %}
+
+            <!-- Profile Image -->
+            <img src="{{ user.profile.image.url }}"
+                 style="width:40px;
+                        height:40px;
+                        border-radius:50%;
+                        object-fit:cover;
+                        margin-right:10px;">
+
+            <!-- Username -->
+            <span style="color:white;
+                         margin-right:15px;
+                         font-weight:bold;">
+
+                {{ user.username }}
+
+            </span>
+
+
+            <!-- Profile link -->
+             <a class="nav-item nav-link" href="{% url 'post-create' %}">
+
+               New Post </a>
+               
+            <a class="nav-item nav-link"
+               href="{% url 'profile' %}">
+
+               Profile
+
+            </a>
+
+
+            <!-- Logout -->
+            <form method="POST"
+                  action="{% url 'logout' %}">
+
+                {% csrf_token %}
+
+                <button class="nav-item nav-link btn btn-link"
+                        type="submit"
+                        style="color:white; text-decoration:none;">
+
+                        Logout
+
+                </button>
+
+            </form>
+
+          {% else %}
+
+            <!-- Login -->
+            <a class="nav-item nav-link"
+               href="{% url 'login' %}">
+
+               Login
+
+            </a>
+
+
+            <!-- Register -->
+            <a class="nav-item nav-link"
+               href="{% url 'register' %}">
+
+               Register
+
+            </a>
+
+          {% endif %}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </nav>
+</header>
+
+
+
+<!-- Main Content -->
+<main role="main" class="container" style="margin-top:80px;">
+
+  <div class="row">
+
+    <div class="col-md-8">
+
+      <!-- Messages -->
+      {% if messages %}
+
+        {% for message in messages %}
+
+          <div class="alert alert-{{ message.tags }}">
+
+            {{ message }}
+
+          </div>
+
+        {% endfor %}
+
+      {% endif %}
+
+
+      <!-- Page Content -->
+      {% block content %}
+
+      {% endblock %}
+
+
+    </div>
+
+
+
+    <!-- Sidebar -->
+    <div class="col-md-4">
+
+      <div class="content-section">
+
+        <h3>Sidebar</h3>
+
+        <p class="text-muted">
+
+          You can add anything here.
+
+        </p>
+
+        <ul class="list-group">
+
+          <li class="list-group-item list-group-item-light">
+            Latest Posts
+          </li>
+
+          <li class="list-group-item list-group-item-light">
+            Announcements
+          </li>
+
+          <li class="list-group-item list-group-item-light">
+            Updates
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+
+</body>
+
+</html>
